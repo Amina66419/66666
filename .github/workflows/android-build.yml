@@ -36,19 +36,8 @@ jobs:
           mkdir -p app/src/main/res/values
 
           cat << 'EOF' > settings.gradle.kts
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          dependencyResolutionManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
           rootProject.name = "SixthGradeQuiz"
           include(":app")
           EOF
@@ -426,25 +415,43 @@ jobs:
           class MainActivity : ComponentActivity() {
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  setContent { SixthGradeTheme { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { AppNavigation() } } }
+                  setContent {
+                      SixthGradeTheme {
+                          CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                              AppNavigation()
+                          }
+                      }
+                  }
               }
           }
 
-          @Composable fun AppNavigation() {
+          @Composable
+          fun AppNavigation() {
               val nav = rememberNavController()
               val context = LocalContext.current
               val allQuestions = remember { SampleData.loadQuestions(context) }
               NavHost(navController = nav, startDestination = "splash") {
-                  composable("splash") { SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } } }
-                  composable("home") { HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") } }
+                  composable("splash") {
+                      SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
+                  }
+                  composable("home") {
+                      HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
+                  }
                   composable("quiz/{subjectId}") { entry ->
                       val id = entry.arguments?.getString("subjectId") ?: ""
                       val subject = SampleData.subjects.firstOrNull { it.id == id }
                       val questions = allQuestions[id].orEmpty()
                       if (subject != null) {
-                          QuizScreen(subject, questions, onBack = { nav.popBackStack() }) { score ->
-                              nav.navigate("result/$id/$score/${questions.size}") { popUpTo("quiz/$id") { inclusive = true } }
-                          }
+                          QuizScreen(
+                              subject = subject,
+                              questions = questions,
+                              onBack = { nav.popBackStack() },
+                              onFinish = { score ->
+                                  nav.navigate("result/$id/$score/${questions.size}") {
+                                      popUpTo("quiz/$id") { inclusive = true }
+                                  }
+                              }
+                          )
                       }
                   }
                   composable("result/{subjectId}/{score}/{total}") { entry ->
@@ -453,7 +460,13 @@ jobs:
                       val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
                       val subject = SampleData.subjects.firstOrNull { it.id == id }
                       if (subject != null) {
-                          ResultScreen(subject, score, total, onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } }, onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } })
+                          ResultScreen(
+                              subject = subject,
+                              score = score,
+                              total = total,
+                              onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
+                              onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
+                          )
                       }
                   }
               }
