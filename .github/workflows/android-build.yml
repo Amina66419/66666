@@ -70,8 +70,8 @@ jobs:
                   applicationId = "com.example.sixthgradequiz"
                   minSdk = 26
                   targetSdk = 35
-                  versionCode = 1
-                  versionName = "1.0"
+                  versionCode = 2
+                  versionName = "1.1"
               }
               buildTypes { release { isMinifyEnabled = false } }
               compileOptions {
@@ -85,6 +85,7 @@ jobs:
               implementation(platform("androidx.compose:compose-bom:2024.10.01"))
               implementation("androidx.compose.ui:ui")
               implementation("androidx.compose.material3:material3")
+              implementation("androidx.compose.material:material-icons-extended")
               implementation("androidx.compose.foundation:foundation")
               implementation("androidx.activity:activity-compose:1.9.3")
               implementation("androidx.navigation:navigation-compose:2.8.3")
@@ -144,6 +145,25 @@ jobs:
           )
           EOF
 
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/data/ScoreStore.kt
+          package com.example.sixthgradequiz.data
+          import android.content.Context
+
+          object ScoreStore {
+              private const val PREF = "scores_pref"
+              fun saveBestScore(context: Context, subjectId: String, percent: Int) {
+                  val prefs = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+                  val prev = prefs.getInt(subjectId, 0)
+                  if (percent > prev) {
+                      prefs.edit().putInt(subjectId, percent).apply()
+                  }
+              }
+              fun getBestScore(context: Context, subjectId: String): Int {
+                  return context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getInt(subjectId, 0)
+              }
+          }
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/theme/Color.kt
           package com.example.sixthgradequiz.ui.theme
           import androidx.compose.ui.graphics.Color
@@ -200,13 +220,10 @@ jobs:
           object SampleData {
               val subjects = listOf(
                   Subject("math", "ریاضی", "🔢", MathColor, 16),
-                  Subject("persian", "فارسی", "📖", PersianColor, 0),
-                  Subject("science", "علوم تجربی", "🔬", ScienceColor, 0),
-                  Subject("social", "مطالعات اجتماعی", "🌍", SocialColor, 0),
-                  Subject("hedie", "هدیه‌های آسمانی", "🕌", HedieColor, 0),
-                  Subject("quran", "قرآن", "📗", QuranColor, 0),
-                  Subject("thinking", "تفکر و پژوهش", "💡", ThinkingColor, 0),
-                  Subject("tech", "کار و فناوری", "🛠️", TechColor, 0)
+                  Subject("persian", "فارسی", "📖", PersianColor, 17),
+                  Subject("science", "علوم تجربی", "🔬", ScienceColor, 20),
+                  Subject("social", "مطالعات اجتماعی", "🌍", SocialColor, 14),
+                  Subject("hedie", "هدیه‌های آسمانی", "🕌", HedieColor, 24)
               )
 
               fun loadQuestions(context: Context): Map<String, List<Question>> {
@@ -286,33 +303,45 @@ jobs:
           import androidx.compose.material3.CardDefaults
           import androidx.compose.material3.Text
           import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.remember
           import androidx.compose.ui.Alignment
           import androidx.compose.ui.Modifier
           import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.text.font.FontWeight
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.data.ScoreStore
           import com.example.sixthgradequiz.data.Subject
           import com.example.sixthgradequiz.ui.theme.*
           @Composable
           fun HomeScreen(subjects: List<Subject>, onSubjectClick: (Subject) -> Unit) {
+              val context = LocalContext.current
               LazyColumn(Modifier.fillMaxSize().background(Background), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                   item { Column { Text("سلام 👋", fontSize = 15.sp, color = OnSurfaceVar); Text("آماده‌ای برای نمونه سوال؟", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = OnSurface) } }
                   item { Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = Primary)) { Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("دروس ترم اول پایه ششم", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp); Text("امتحان‌ها رو با تمرین راحت‌تر کن", color = Color.White.copy(0.85f), fontSize = 13.sp) }; Text("🎯", fontSize = 48.sp) } } }
                   item { Text("دروس", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = OnSurface) }
                   items(subjects.chunked(2)) { row ->
                       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                          row.forEach { subject -> SubjectCard(subject, Modifier.weight(1f)) { onSubjectClick(subject) } }
+                          row.forEach { subject ->
+                              val best = remember { ScoreStore.getBestScore(context, subject.id) }
+                              SubjectCard(subject, Modifier.weight(1f), best) { onSubjectClick(subject) }
+                          }
                           if (row.size == 1) Spacer(Modifier.weight(1f))
                       }
                   }
+                  item { Spacer(Modifier.height(80.dp)) }
               }
           }
-          @Composable private fun SubjectCard(subject: Subject, modifier: Modifier = Modifier, onClick: () -> Unit) {
-              Card(modifier = modifier.height(130.dp), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = subject.color.copy(0.14f)), onClick = onClick) {
+          @Composable private fun SubjectCard(subject: Subject, modifier: Modifier = Modifier, bestScore: Int, onClick: () -> Unit) {
+              Card(modifier = modifier.height(140.dp), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = subject.color.copy(0.14f)), onClick = onClick) {
                   Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
                       Text(subject.icon, fontSize = 32.sp)
-                      Column { Text(subject.name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = OnSurface, maxLines = 1); Text("${subject.questionCount} سؤال", fontSize = 12.sp, color = OnSurfaceVar) }
+                      Column {
+                          Text(subject.name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = OnSurface, maxLines = 1)
+                          Text("${subject.questionCount} سؤال", fontSize = 12.sp, color = OnSurfaceVar)
+                          if (bestScore > 0) Text("🏆 رکورد: $bestScore٪", fontSize = 11.sp, color = Success, fontWeight = FontWeight.Bold)
+                      }
                   }
               }
           }
@@ -320,6 +349,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/screens/QuizScreen.kt
           package com.example.sixthgradequiz.ui.screens
+          import android.speech.tts.TextToSpeech
           import androidx.compose.foundation.BorderStroke
           import androidx.compose.foundation.background
           import androidx.compose.foundation.layout.*
@@ -331,12 +361,16 @@ jobs:
           import androidx.compose.ui.Alignment
           import androidx.compose.ui.Modifier
           import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.text.font.FontWeight
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
           import com.example.sixthgradequiz.data.Question
           import com.example.sixthgradequiz.data.Subject
           import com.example.sixthgradequiz.ui.theme.*
+          import kotlinx.coroutines.delay
+          import java.util.Locale
+
           @Composable
           fun QuizScreen(subject: Subject, questions: List<Question>, onFinish: (Int) -> Unit, onBack: () -> Unit) {
               if (questions.isEmpty()) {
@@ -346,50 +380,66 @@ jobs:
                       Spacer(Modifier.height(24.dp)); Button(onClick = onBack) { Text("بازگشت") }
                   }; return
               }
+              val context = LocalContext.current
+              var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+              DisposableEffect(Unit) {
+                  val engine = TextToSpeech(context) { status ->
+                      if (status == TextToSpeech.SUCCESS) {
+                          tts?.language = Locale("fa", "IR")
+                      }
+                  }
+                  tts = engine
+                  onDispose { engine.stop(); engine.shutdown() }
+              }
               var currentIndex by remember { mutableStateOf(0) }
               var selectedOption by remember { mutableStateOf<Int?>(null) }
               var showAnswer by remember { mutableStateOf(false) }
               var score by remember { mutableStateOf(0) }
+              var timeLeft by remember { mutableStateOf(20 * 60) }
+              LaunchedEffect(Unit) {
+                  while (timeLeft > 0) {
+                      delay(1000)
+                      timeLeft--
+                  }
+                  onFinish(score)
+              }
               val question = questions[currentIndex]
               val progress = (currentIndex + 1).toFloat() / questions.size
+              val minutes = timeLeft / 60
+              val seconds = timeLeft % 60
               Column(Modifier.fillMaxSize().background(Background)) {
                   Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                       TextButton(onClick = onBack) { Text("⬅ بازگشت", color = OnSurface) }
                       Text(subject.icon, fontSize = 22.sp); Spacer(Modifier.width(6.dp))
                       Text(subject.name, fontWeight = FontWeight.Bold, color = OnSurface); Spacer(Modifier.weight(1f))
-                      Text("${currentIndex + 1} از ${questions.size}", color = OnSurfaceVar, fontSize = 13.sp)
+                      Text("⏱ ${"%02d:%02d".format(minutes, seconds)}", color = ErrorColor, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                   }
                   LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp), color = subject.color, trackColor = subject.color.copy(0.15f))
                   Column(Modifier.padding(16.dp).weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                       Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Surface)) {
-                          Text(question.question, modifier = Modifier.padding(20.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium, color = OnSurface, lineHeight = 26.sp)
+                          Column(Modifier.padding(20.dp)) {
+                              Text(question.question, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = OnSurface, lineHeight = 26.sp)
+                              Spacer(Modifier.height(12.dp))
+                              Button(onClick = {
+                                  tts?.speak(question.question, TextToSpeech.QUEUE_FLUSH, null, "q$currentIndex")
+                              }, shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = subject.color.copy(0.15f))) {
+                                  Text("🔊 خواندن سؤال", color = subject.color, fontWeight = FontWeight.Bold)
+                              }
+                          }
                       }
-                      if (question.type == "descriptive") {
-                          Button(onClick = { showAnswer = !showAnswer }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = subject.color)) {
-                              Text(if (showAnswer) "پنهان کردن پاسخ" else "مشاهده پاسخ", fontWeight = FontWeight.Bold)
-                          }
-                          if (showAnswer) {
-                              Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Success.copy(0.12f)), border = BorderStroke(1.dp, Success)) {
-                                  Text(question.answer, modifier = Modifier.padding(16.dp), fontSize = 15.sp, color = OnSurface, lineHeight = 24.sp)
-                              }
-                          }
-                      } else {
-                          question.options.forEachIndexed { index, option ->
-                              Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = if (selectedOption == index) subject.color.copy(0.12f) else Surface), border = BorderStroke(if (selectedOption == index) 2.dp else 1.dp, if (selectedOption == index) subject.color else OutlineColor), onClick = { selectedOption = index }) {
-                                  Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                                      RadioButton(selected = selectedOption == index, onClick = { selectedOption = index }, colors = RadioButtonDefaults.colors(selectedColor = subject.color))
-                                      Spacer(Modifier.width(6.dp)); Text(option, fontSize = 15.sp, color = OnSurface)
-                                  }
-                              }
+                      Button(onClick = { showAnswer = !showAnswer }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = subject.color)) {
+                          Text(if (showAnswer) "پنهان کردن پاسخ" else "مشاهده پاسخ", fontWeight = FontWeight.Bold)
+                      }
+                      if (showAnswer) {
+                          Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Success.copy(0.12f)), border = BorderStroke(1.dp, Success)) {
+                              Text(question.answer, modifier = Modifier.padding(16.dp), fontSize = 15.sp, color = OnSurface, lineHeight = 24.sp)
                           }
                       }
                   }
                   Button(
                       onClick = {
-                          if (question.type != "descriptive" && selectedOption == question.correctAnswer) score++
                           if (currentIndex < questions.size - 1) {
                               currentIndex++
-                              selectedOption = null
                               showAnswer = false
                           } else onFinish(score)
                       },
@@ -411,17 +461,22 @@ jobs:
           import androidx.compose.foundation.shape.RoundedCornerShape
           import androidx.compose.material3.*
           import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.LaunchedEffect
           import androidx.compose.ui.Alignment
           import androidx.compose.ui.Modifier
           import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.text.font.FontWeight
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.data.ScoreStore
           import com.example.sixthgradequiz.data.Subject
           import com.example.sixthgradequiz.ui.theme.*
           @Composable
           fun ResultScreen(subject: Subject, score: Int, total: Int, onRetry: () -> Unit, onBackHome: () -> Unit) {
+              val context = LocalContext.current
               val percent = if (total > 0) (score * 100) / total else 0
+              LaunchedEffect(Unit) { ScoreStore.saveBestScore(context, subject.id, percent) }
               val message = when { percent >= 80 -> "عالی بود! 🌟"; percent >= 60 -> "خوب بود! 👏"; percent >= 40 -> "بد نبود، بیشتر تمرین کن! 💪"; else -> "اشکالی نداره، دوباره تلاش کن! 📚" }
               Column(Modifier.fillMaxSize().background(Background).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                   Text(subject.icon, fontSize = 72.sp); Spacer(Modifier.height(8.dp))
@@ -447,18 +502,26 @@ jobs:
           import android.os.Bundle
           import androidx.activity.ComponentActivity
           import androidx.activity.compose.setContent
-          import androidx.compose.runtime.Composable
-          import androidx.compose.runtime.CompositionLocalProvider
-          import androidx.compose.runtime.remember
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.*
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.graphics.Color
           import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.platform.LocalLayoutDirection
+          import androidx.compose.ui.text.font.FontWeight
           import androidx.compose.ui.unit.LayoutDirection
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
           import androidx.navigation.compose.NavHost
           import androidx.navigation.compose.composable
           import androidx.navigation.compose.rememberNavController
           import com.example.sixthgradequiz.data.SampleData
           import com.example.sixthgradequiz.ui.screens.*
-          import com.example.sixthgradequiz.ui.theme.SixthGradeTheme
+          import com.example.sixthgradequiz.ui.theme.*
 
           class MainActivity : ComponentActivity() {
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -478,44 +541,71 @@ jobs:
               val nav = rememberNavController()
               val context = LocalContext.current
               val allQuestions = remember { SampleData.loadQuestions(context) }
-              NavHost(navController = nav, startDestination = "splash") {
-                  composable("splash") {
-                      SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
-                  }
-                  composable("home") {
-                      HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
-                  }
-                  composable("quiz/{subjectId}") { entry ->
-                      val id = entry.arguments?.getString("subjectId") ?: ""
-                      val subject = SampleData.subjects.firstOrNull { it.id == id }
-                      val questions = allQuestions[id].orEmpty()
-                      if (subject != null) {
-                          QuizScreen(
-                              subject = subject,
-                              questions = questions,
-                              onBack = { nav.popBackStack() },
-                              onFinish = { score ->
-                                  nav.navigate("result/$id/$score/${questions.size}") {
-                                      popUpTo("quiz/$id") { inclusive = true }
+              Box(Modifier.fillMaxSize()) {
+                  NavHost(navController = nav, startDestination = "splash") {
+                      composable("splash") {
+                          SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
+                      }
+                      composable("home") {
+                          HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
+                      }
+                      composable("quiz/{subjectId}") { entry ->
+                          val id = entry.arguments?.getString("subjectId") ?: ""
+                          val subject = SampleData.subjects.firstOrNull { it.id == id }
+                          val questions = allQuestions[id].orEmpty()
+                          if (subject != null) {
+                              QuizScreen(
+                                  subject = subject,
+                                  questions = questions,
+                                  onBack = { nav.popBackStack() },
+                                  onFinish = { score ->
+                                      nav.navigate("result/$id/$score/${questions.size}") {
+                                          popUpTo("quiz/$id") { inclusive = true }
+                                      }
                                   }
-                              }
-                          )
+                              )
+                          }
+                      }
+                      composable("result/{subjectId}/{score}/{total}") { entry ->
+                          val id = entry.arguments?.getString("subjectId") ?: ""
+                          val score = entry.arguments?.getString("score")?.toIntOrNull() ?: 0
+                          val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
+                          val subject = SampleData.subjects.firstOrNull { it.id == id }
+                          if (subject != null) {
+                              ResultScreen(
+                                  subject = subject,
+                                  score = score,
+                                  total = total,
+                                  onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
+                                  onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
+                              )
+                          }
                       }
                   }
-                  composable("result/{subjectId}/{score}/{total}") { entry ->
-                      val id = entry.arguments?.getString("subjectId") ?: ""
-                      val score = entry.arguments?.getString("score")?.toIntOrNull() ?: 0
-                      val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
-                      val subject = SampleData.subjects.firstOrNull { it.id == id }
-                      if (subject != null) {
-                          ResultScreen(
-                              subject = subject,
-                              score = score,
-                              total = total,
-                              onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
-                              onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
-                          )
+                  // بنر تبلیغاتی پایین
+                  AdBanner(modifier = Modifier.align(Alignment.BottomCenter))
+              }
+          }
+
+          @Composable
+          fun AdBanner(modifier: Modifier = Modifier) {
+              Card(
+                  modifier = modifier.fillMaxWidth().padding(8.dp),
+                  shape = RoundedCornerShape(16.dp),
+                  colors = CardDefaults.cardColors(containerColor = Color(0xFF312E81)),
+                  elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+              ) {
+                  Row(
+                      modifier = Modifier.fillMaxWidth().padding(14.dp),
+                      verticalAlignment = Alignment.CenterVertically
+                  ) {
+                      Text("🎮", fontSize = 32.sp)
+                      Spacer(Modifier.width(12.dp))
+                      Column(Modifier.weight(1f)) {
+                          Text("به‌زودی: بازی ریاضی اعداد کسری", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                          Text("یادگیری کسرها با بازی و سرگرمی!", color = Color.White.copy(0.8f), fontSize = 12.sp)
                       }
+                      Text("🔒", fontSize = 18.sp)
                   }
               }
           }
