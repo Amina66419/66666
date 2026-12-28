@@ -1,100 +1,530 @@
-{
-  "math": [
-    {
-      "id": 1,
-      "type": "descriptive",
-      "question": "کدام عدد زیر معکوس ندارد؟\nالف) صفر\nب) یک\nج) ۲\nد) ۱/۲",
-      "answer": "گزینه الف) صفر — چون معکوس هر عدد a برابر ۱÷a است و ۱÷۰ تعریف نشده است."
-    },
-    {
-      "id": 2,
-      "type": "descriptive",
-      "question": "کدام عدد با بقیه برابر نیست؟\nالف) ۰/۲۹۰۰\nب) ۰/۰۹۲\nج) ۰/۲۹۰\nد) ۰/۲۹",
-      "answer": "گزینه ب) ۰/۰۹۲ — بقیه گزینه‌ها همگی معادل ۰/۲۹ هستند."
-    },
-    {
-      "id": 3,
-      "type": "descriptive",
-      "question": "چند درصد احتمال دارد که در پرتاب یک تاس عدد فرد بیاید؟\nالف) ۲۵٪\nب) ۵۰٪\nج) ۷۵٪\nد) ۱۰۰٪",
-      "answer": "گزینه ب) ۵۰٪ — اعداد فرد تاس ۱، ۳، ۵ هستند (۳ حالت از ۶ حالت) پس ۳÷۶ = ۱÷۲ = ۵۰٪."
-    },
-    {
-      "id": 4,
-      "type": "descriptive",
-      "question": "اگر عدد ۳/۱۴۱ را با تقریب کمتر از ........... قطع کنیم، عدد ۳/۱۴ به دست می‌آید؟\nالف) ۱۰\nب) ۰/۰۰۱\nج) ۰/۰۱\nد) ۰/۱",
-      "answer": "گزینه ج) ۰/۰۱ — چون با قطع کردن تا دو رقم اعشار، رقم سوم (۱) حذف می‌شود و ۳/۱۴ می‌ماند."
-    },
-    {
-      "id": 5,
-      "type": "descriptive",
-      "question": "جاهای خالی را با کلمات داخل پرانتز کامل کنید:\n(متمم – گرد کردن – کیلومتر مربع – مکمل – تقارن چرخشی – هکتار – قطع کردن – تقارن مرکزی)\n\n۱) اگر مساحت زمینی ۱۰۰۰۰ مترمربع باشد، مساحت آن یک ........... است.\n۲) وقتی شکلی به اندازه‌ی ۱۸۰ درجه حول نقطه‌ای بچرخد و روی خودش منطبق شود، می‌گوییم شکل ........... دارد.\n۳) به هر دو زاویه که مجموع آن‌ها ۹۰ درجه باشد، دو زاویه‌ی ........... می‌گوییم.\n۴) در روش ........... مقدار تقریبی به مقدار واقعی نزدیک‌تر است.",
-      "answer": "۱) هکتار\n۲) تقارن مرکزی\n۳) متمم\n۴) گرد کردن"
-    },
-    {
-      "id": 6,
-      "type": "descriptive",
-      "question": "درست یا نادرست بودن جملات زیر را مشخص کنید:\n۱) حاصل جمع دو عدد که یکی زوج و دیگری فرد است، فرد است.\n۲) اگر مقسوم و مقسوم‌علیه تقسیمی را در عددی غیرصفر ضرب کنیم، باقی‌مانده تغییر نمی‌کند.\n۳) نسبت طول ضلع هر مربع به محیط آن ۱ به ۴ است.\n۴) محل برخورد دو محور با هم، مبدأ مختصات نام دارد.",
-      "answer": "۱) درست\n۲) نادرست (باقی‌مانده هم در همان عدد ضرب می‌شود)\n۳) درست (محیط مربع = ۴ × ضلع)\n۴) درست"
-    },
-    {
-      "id": 7,
-      "type": "descriptive",
-      "question": "دور اعدادی که هم بر ۹ و هم بر ۷ بخش‌پذیرند خط بکشید:\n۷۶۵  |  ۲۱۵  |  ۵۰۳  |  ۹۰",
-      "answer": "عدد ۷۶۵ چون بر ۹ (۷+۶+۵=۱۸) و بر ۷ (۷۶۵÷۷=۱۰۹) بخش‌پذیر است. بقیه اعداد این شرط را ندارند."
-    },
-    {
-      "id": 8,
-      "type": "descriptive",
-      "question": "حاصل عبارت‌های زیر را به دست آورید و جواب را به ساده‌ترین صورت بنویسید:\nالف) ۱۰ × (۴/۲ + ۳/۱) = ?\nب) ۸۹/۱۷ ÷ ۱۰۰۰ = ?",
-      "answer": "الف) ۱۰ × (۲/۴ + ۱/۳) = ۱۰ × (۶/۱۲ + ۴/۱۲) = ۱۰ × ۱۰/۱۲ = ۱۰۰/۱۲ = ۲۵/۳\nب) ۸۹/۱۷ ÷ ۱۰۰۰ = ۰/۰۸۹۱۷"
-    },
-    {
-      "id": 9,
-      "type": "descriptive",
-      "question": "کتابی را به قیمت ۱۵۰۰۰ تومان خریده‌ایم. قرار است آن را با ۲۰٪ سود بفروشیم.\nالف) مقدار سود چند تومان است؟\nب) قیمت فروش چقدر می‌شود؟",
-      "answer": "الف) سود = ۱۵۰۰۰ × ۲۰٪ = ۱۵۰۰۰ × ۰/۲ = ۳۰۰۰ تومان\nب) قیمت فروش = ۱۵۰۰۰ + ۳۰۰۰ = ۱۸۰۰۰ تومان"
-    },
-    {
-      "id": 10,
-      "type": "descriptive",
-      "question": "تقسیم ۴/۸ ÷ ۰/۹ را تا دو رقم اعشار محاسبه کنید و خارج‌قسمت و باقی‌مانده را مشخص کنید.",
-      "answer": "با جابه‌جایی ممیز: ۴۸ ÷ ۹ = ۵/۳۳... خارج‌قسمت تا دو رقم اعشار: ۵/۳۳ و باقی‌مانده: ۰/۰۳."
-    },
-    {
-      "id": 11,
-      "type": "descriptive",
-      "question": "مختصات زیر را روی محور مختصات رسم کنید:\n[ (۲,۱) ]  [ (۵,۱) ]  [ (۵,۴) ]  [ (۲,۴) ]\nالف) چه شکلی به دست می‌آید؟\nب) مساحت آن را حساب کنید.",
-      "answer": "الف) مربع (اضلاع ۳×۳)\nب) مساحت = ۳ × ۳ = ۹ واحد مربع"
-    },
-    {
-      "id": 12,
-      "type": "descriptive",
-      "question": "مقدار تقریبی اعداد جدول را با تقریب کمتر از ۱۰۰ به دو روش گرد کردن و قطع کردن به دست آورید:\nعدد ۳۷۴۰:\n  گرد کردن = ?\n  قطع کردن = ?\nعدد ۵۷:\n  گرد کردن = ?\n  قطع کردن = ?",
-      "answer": "عدد ۳۷۴۰:\n  گرد کردن = ۳۷۰۰\n  قطع کردن = ۳۷۰۰\nعدد ۵۷:\n  گرد کردن = ۱۰۰\n  قطع کردن = ۰"
-    },
-    {
-      "id": 13,
-      "type": "descriptive",
-      "question": "استخری به شکل مکعب مستطیل داریم که طول، عرض و ارتفاع آن به ترتیب ۷، ۲ و ۴ متر است.\nالف) حجم این استخر چند مترمکعب است؟\nب) این استخر چند لیتر آب گنجایش دارد؟",
-      "answer": "الف) حجم = ۷ × ۲ × ۴ = ۵۶ مترمکعب\nب) هر مترمکعب = ۱۰۰۰ لیتر، پس ۵۶ × ۱۰۰۰ = ۵۶۰۰۰ لیتر"
-    },
-    {
-      "id": 14,
-      "type": "descriptive",
-      "question": "مقایسه کنید و علامت مناسب (< = >) بگذارید:\nالف) ۷۰- ... ۷-\nب) ۷۵۰۰۷۷۰۸۵ ... ۷۵۰۰۰۷۷۰۸۵\nج) ۳/۰۰۰۵ ... ۵/۰۰۰۳\nد) ۱ متر ... ۱۰ دسی‌متر",
-      "answer": "الف) ۷۰- < ۷-\nب) ۷۵۰۰۷۷۰۸۵ < ۷۵۰۰۰۷۷۰۸۵\nج) ۳/۰۰۰۵ < ۵/۰۰۰۳\nد) ۱ متر = ۱۰ دسی‌متر"
-    },
-    {
-      "id": 15,
-      "type": "descriptive",
-      "question": "در شکل زیر دو مثلث قائم‌الزاویه داریم که یکی از زاویه‌های تند آن ۴۲ درجه است. زاویه‌های خواسته‌شده را بیابید و راه‌حل خود را بنویسید.",
-      "answer": "در مثلث قائم‌الزاویه، مجموع دو زاویه تند = ۹۰ درجه. پس زاویه تند دیگر = ۹۰ - ۴۲ = ۴۸ درجه."
-    },
-    {
-      "id": 16,
-      "type": "descriptive",
-      "question": "۸ کیلو چای را در بسته‌های ۱/۲ کیلوگرمی بسته‌بندی کرده‌ایم. تعداد بسته‌ها چند تا است؟",
-      "answer": "۸ ÷ ۱/۲ = ۸ × ۲/۱ = ۱۶ بسته"
-    }
-  ]
-}
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          SDKMANAGER=$(find $ANDROID_SDK_ROOT -name sdkmanager 2>/dev/null | head -n 1)
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate Project Files
+        run: |
+          mkdir -p app/src/main/java/com/example/sixthgradequiz/data
+          mkdir -p app/src/main/java/com/example/sixthgradequiz/ui/theme
+          mkdir -p app/src/main/java/com/example/sixthgradequiz/ui/screens
+          mkdir -p app/src/main/res/values
+
+          cat << 'EOF' > settings.gradle.kts
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "SixthGradeQuiz"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.7.3" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+              id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
+          }
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          kotlin.code.style=official
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > app/build.gradle.kts
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+              id("org.jetbrains.kotlin.plugin.compose")
+          }
+          android {
+              namespace = "com.example.sixthgradequiz"
+              compileSdk = 35
+              defaultConfig {
+                  applicationId = "com.example.sixthgradequiz"
+                  minSdk = 26
+                  targetSdk = 35
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+              buildTypes { release { isMinifyEnabled = false } }
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions { jvmTarget = "17" }
+              buildFeatures { compose = true }
+          }
+          dependencies {
+              implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+              implementation("androidx.compose.ui:ui")
+              implementation("androidx.compose.material3:material3")
+              implementation("androidx.compose.foundation:foundation")
+              implementation("androidx.activity:activity-compose:1.9.3")
+              implementation("androidx.navigation:navigation-compose:2.8.3")
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application
+                  android:allowBackup="true"
+                  android:label="@string/app_name"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.SixthGradeQuiz">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <resources>
+              <string name="app_name">نمونه سوال ششم</string>
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/themes.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.SixthGradeQuiz" parent="android:Theme.Material.Light.NoActionBar" />
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/data/Subject.kt
+          package com.example.sixthgradequiz.data
+          import androidx.compose.ui.graphics.Color
+          data class Subject(val id: String, val name: String, val icon: String, val color: Color, val questionCount: Int)
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/data/Question.kt
+          package com.example.sixthgradequiz.data
+          data class Question(
+              val id: Int,
+              val subjectId: String,
+              val type: String = "descriptive",
+              val question: String,
+              val options: List<String> = emptyList(),
+              val correctAnswer: Int = -1,
+              val answer: String = ""
+          )
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/theme/Color.kt
+          package com.example.sixthgradequiz.ui.theme
+          import androidx.compose.ui.graphics.Color
+          val Primary = Color(0xFF4F46E5)
+          val PrimaryDark = Color(0xFF312E81)
+          val Secondary = Color(0xFFF59E0B)
+          val Background = Color(0xFFF8FAFC)
+          val Surface = Color(0xFFFFFFFF)
+          val OnSurface = Color(0xFF1E293B)
+          val OnSurfaceVar = Color(0xFF64748B)
+          val Success = Color(0xFF10B981)
+          val ErrorColor = Color(0xFFEF4444)
+          val OutlineColor = Color(0xFFE2E8F0)
+          val MathColor = Color(0xFF3B82F6)
+          val PersianColor = Color(0xFF8B5CF6)
+          val ScienceColor = Color(0xFF10B981)
+          val SocialColor = Color(0xFFF97316)
+          val HedieColor = Color(0xFF06B6D4)
+          val QuranColor = Color(0xFF059669)
+          val ThinkingColor = Color(0xFF6366F1)
+          val TechColor = Color(0xFF78716C)
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/theme/Theme.kt
+          package com.example.sixthgradequiz.ui.theme
+          import androidx.compose.material3.MaterialTheme
+          import androidx.compose.material3.Typography
+          import androidx.compose.material3.lightColorScheme
+          import androidx.compose.runtime.Composable
+          import androidx.compose.ui.graphics.Color
+          @Composable
+          fun SixthGradeTheme(content: @Composable () -> Unit) {
+              val colorScheme = lightColorScheme(
+                  primary = Primary,
+                  onPrimary = Color.White,
+                  secondary = Secondary,
+                  background = Background,
+                  surface = Surface,
+                  onSurface = OnSurface,
+                  onSurfaceVariant = OnSurfaceVar,
+                  error = ErrorColor,
+                  outline = OutlineColor
+              )
+              MaterialTheme(colorScheme = colorScheme, typography = Typography(), content = content)
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/data/SampleData.kt
+          package com.example.sixthgradequiz.data
+          import android.content.Context
+          import com.example.sixthgradequiz.ui.theme.*
+          import org.json.JSONObject
+
+          object SampleData {
+              val subjects = listOf(
+                  Subject("math", "ریاضی", "🔢", MathColor, 16),
+                  Subject("persian", "فارسی", "📖", PersianColor, 0),
+                  Subject("science", "علوم تجربی", "🔬", ScienceColor, 0),
+                  Subject("social", "مطالعات اجتماعی", "🌍", SocialColor, 0),
+                  Subject("hedie", "هدیه‌های آسمانی", "🕌", HedieColor, 0),
+                  Subject("quran", "قرآن", "📗", QuranColor, 0),
+                  Subject("thinking", "تفکر و پژوهش", "💡", ThinkingColor, 0),
+                  Subject("tech", "کار و فناوری", "🛠️", TechColor, 0)
+              )
+
+              fun loadQuestions(context: Context): Map<String, List<Question>> {
+                  val result = mutableMapOf<String, List<Question>>()
+                  try {
+                      val jsonString = context.assets.open("questions.json").bufferedReader().use { it.readText() }
+                      val root = JSONObject(jsonString)
+                      root.keys().forEach { subjectId ->
+                          val arr = root.getJSONArray(subjectId)
+                          val list = mutableListOf<Question>()
+                          for (i in 0 until arr.length()) {
+                              val obj = arr.getJSONObject(i)
+                              val options = mutableListOf<String>()
+                              if (obj.has("options")) {
+                                  val optionsArr = obj.getJSONArray("options")
+                                  for (j in 0 until optionsArr.length()) options.add(optionsArr.getString(j))
+                              }
+                              list.add(
+                                  Question(
+                                      id = obj.getInt("id"),
+                                      subjectId = subjectId,
+                                      type = obj.optString("type", "descriptive"),
+                                      question = obj.getString("question"),
+                                      options = options,
+                                      correctAnswer = obj.optInt("correctAnswer", -1),
+                                      answer = obj.optString("answer", "")
+                                  )
+                              )
+                          }
+                          result[subjectId] = list
+                      }
+                  } catch (e: Exception) { e.printStackTrace() }
+                  return result
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/screens/SplashScreen.kt
+          package com.example.sixthgradequiz.ui.screens
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.material3.Text
+          import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.LaunchedEffect
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.graphics.Brush
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.ui.theme.Primary
+          import com.example.sixthgradequiz.ui.theme.PrimaryDark
+          import kotlinx.coroutines.delay
+          @Composable
+          fun SplashScreen(onTimeout: () -> Unit) {
+              LaunchedEffect(Unit) { delay(1500); onTimeout() }
+              Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Primary, PrimaryDark))), contentAlignment = Alignment.Center) {
+                  Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                      Text("📚", fontSize = 96.sp)
+                      Spacer(Modifier.height(16.dp))
+                      Text("نمونه سوال ششم", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                      Text("همه دروس • ترم اول", color = Color.White.copy(0.85f), fontSize = 15.sp)
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/screens/HomeScreen.kt
+          package com.example.sixthgradequiz.ui.screens
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.lazy.LazyColumn
+          import androidx.compose.foundation.lazy.items
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material3.Card
+          import androidx.compose.material3.CardDefaults
+          import androidx.compose.material3.Text
+          import androidx.compose.runtime.Composable
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.data.Subject
+          import com.example.sixthgradequiz.ui.theme.*
+          @Composable
+          fun HomeScreen(subjects: List<Subject>, onSubjectClick: (Subject) -> Unit) {
+              LazyColumn(Modifier.fillMaxSize().background(Background), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                  item { Column { Text("سلام 👋", fontSize = 15.sp, color = OnSurfaceVar); Text("آماده‌ای برای نمونه سوال؟", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = OnSurface) } }
+                  item { Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = Primary)) { Row(Modifier.fillMaxWidth().padding(20.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("دروس ترم اول پایه ششم", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp); Text("امتحان‌ها رو با تمرین راحت‌تر کن", color = Color.White.copy(0.85f), fontSize = 13.sp) }; Text("🎯", fontSize = 48.sp) } } }
+                  item { Text("دروس", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = OnSurface) }
+                  items(subjects.chunked(2)) { row ->
+                      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                          row.forEach { subject -> SubjectCard(subject, Modifier.weight(1f)) { onSubjectClick(subject) } }
+                          if (row.size == 1) Spacer(Modifier.weight(1f))
+                      }
+                  }
+              }
+          }
+          @Composable private fun SubjectCard(subject: Subject, modifier: Modifier = Modifier, onClick: () -> Unit) {
+              Card(modifier = modifier.height(130.dp), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = subject.color.copy(0.14f)), onClick = onClick) {
+                  Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                      Text(subject.icon, fontSize = 32.sp)
+                      Column { Text(subject.name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = OnSurface, maxLines = 1); Text("${subject.questionCount} سؤال", fontSize = 12.sp, color = OnSurfaceVar) }
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/screens/QuizScreen.kt
+          package com.example.sixthgradequiz.ui.screens
+          import androidx.compose.foundation.BorderStroke
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.rememberScrollState
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.foundation.verticalScroll
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.*
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.data.Question
+          import com.example.sixthgradequiz.data.Subject
+          import com.example.sixthgradequiz.ui.theme.*
+          @Composable
+          fun QuizScreen(subject: Subject, questions: List<Question>, onFinish: (Int) -> Unit, onBack: () -> Unit) {
+              if (questions.isEmpty()) {
+                  Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                      Text("📭", fontSize = 64.sp); Spacer(Modifier.height(12.dp))
+                      Text("هنوز سؤالی برای این درس اضافه نشده", fontWeight = FontWeight.Bold, color = OnSurface)
+                      Spacer(Modifier.height(24.dp)); Button(onClick = onBack) { Text("بازگشت") }
+                  }; return
+              }
+              var currentIndex by remember { mutableStateOf(0) }
+              var selectedOption by remember { mutableStateOf<Int?>(null) }
+              var showAnswer by remember { mutableStateOf(false) }
+              var score by remember { mutableStateOf(0) }
+              val question = questions[currentIndex]
+              val progress = (currentIndex + 1).toFloat() / questions.size
+              Column(Modifier.fillMaxSize().background(Background)) {
+                  Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                      TextButton(onClick = onBack) { Text("⬅ بازگشت", color = OnSurface) }
+                      Text(subject.icon, fontSize = 22.sp); Spacer(Modifier.width(6.dp))
+                      Text(subject.name, fontWeight = FontWeight.Bold, color = OnSurface); Spacer(Modifier.weight(1f))
+                      Text("${currentIndex + 1} از ${questions.size}", color = OnSurfaceVar, fontSize = 13.sp)
+                  }
+                  LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp), color = subject.color, trackColor = subject.color.copy(0.15f))
+                  Column(Modifier.padding(16.dp).weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                      Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Surface)) {
+                          Text(question.question, modifier = Modifier.padding(20.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium, color = OnSurface, lineHeight = 26.sp)
+                      }
+                      if (question.type == "descriptive") {
+                          Button(onClick = { showAnswer = !showAnswer }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = subject.color)) {
+                              Text(if (showAnswer) "پنهان کردن پاسخ" else "مشاهده پاسخ", fontWeight = FontWeight.Bold)
+                          }
+                          if (showAnswer) {
+                              Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Success.copy(0.12f)), border = BorderStroke(1.dp, Success)) {
+                                  Text(question.answer, modifier = Modifier.padding(16.dp), fontSize = 15.sp, color = OnSurface, lineHeight = 24.sp)
+                              }
+                          }
+                      } else {
+                          question.options.forEachIndexed { index, option ->
+                              Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = if (selectedOption == index) subject.color.copy(0.12f) else Surface), border = BorderStroke(if (selectedOption == index) 2.dp else 1.dp, if (selectedOption == index) subject.color else OutlineColor), onClick = { selectedOption = index }) {
+                                  Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                      RadioButton(selected = selectedOption == index, onClick = { selectedOption = index }, colors = RadioButtonDefaults.colors(selectedColor = subject.color))
+                                      Spacer(Modifier.width(6.dp)); Text(option, fontSize = 15.sp, color = OnSurface)
+                                  }
+                              }
+                          }
+                      }
+                  }
+                  Button(
+                      onClick = {
+                          if (question.type != "descriptive" && selectedOption == question.correctAnswer) score++
+                          if (currentIndex < questions.size - 1) {
+                              currentIndex++
+                              selectedOption = null
+                              showAnswer = false
+                          } else onFinish(score)
+                      },
+                      modifier = Modifier.fillMaxWidth().padding(16.dp).height(56.dp),
+                      shape = RoundedCornerShape(16.dp),
+                      colors = ButtonDefaults.buttonColors(containerColor = subject.color)
+                  ) {
+                      Text(if (currentIndex == questions.size - 1) "پایان آزمون" else "سوال بعدی", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/ui/screens/ResultScreen.kt
+          package com.example.sixthgradequiz.ui.screens
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.shape.CircleShape
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.Composable
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import com.example.sixthgradequiz.data.Subject
+          import com.example.sixthgradequiz.ui.theme.*
+          @Composable
+          fun ResultScreen(subject: Subject, score: Int, total: Int, onRetry: () -> Unit, onBackHome: () -> Unit) {
+              val percent = if (total > 0) (score * 100) / total else 0
+              val message = when { percent >= 80 -> "عالی بود! 🌟"; percent >= 60 -> "خوب بود! 👏"; percent >= 40 -> "بد نبود، بیشتر تمرین کن! 💪"; else -> "اشکالی نداره، دوباره تلاش کن! 📚" }
+              Column(Modifier.fillMaxSize().background(Background).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                  Text(subject.icon, fontSize = 72.sp); Spacer(Modifier.height(8.dp))
+                  Text(subject.name, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = OnSurfaceVar); Spacer(Modifier.height(24.dp))
+                  Card(shape = CircleShape, modifier = Modifier.size(180.dp), colors = CardDefaults.cardColors(containerColor = subject.color)) {
+                      Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                              Text("$percent٪", color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.Bold)
+                              Text("$score از $total درست", color = Color.White.copy(0.9f), fontSize = 13.sp)
+                          }
+                      }
+                  }
+                  Spacer(Modifier.height(24.dp)); Text(message, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = OnSurface); Spacer(Modifier.height(36.dp))
+                  Button(onClick = onRetry, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = subject.color)) { Text("تلاش مجدد", fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+                  Spacer(Modifier.height(12.dp))
+                  OutlinedButton(onClick = onBackHome, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(16.dp)) { Text("بازگشت به دروس", fontSize = 16.sp) }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/MainActivity.kt
+          package com.example.sixthgradequiz
+          import android.os.Bundle
+          import androidx.activity.ComponentActivity
+          import androidx.activity.compose.setContent
+          import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.CompositionLocalProvider
+          import androidx.compose.runtime.remember
+          import androidx.compose.ui.platform.LocalContext
+          import androidx.compose.ui.platform.LocalLayoutDirection
+          import androidx.compose.ui.unit.LayoutDirection
+          import androidx.navigation.compose.NavHost
+          import androidx.navigation.compose.composable
+          import androidx.navigation.compose.rememberNavController
+          import com.example.sixthgradequiz.data.SampleData
+          import com.example.sixthgradequiz.ui.screens.*
+          import com.example.sixthgradequiz.ui.theme.SixthGradeTheme
+
+          class MainActivity : ComponentActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContent {
+                      SixthGradeTheme {
+                          CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                              AppNavigation()
+                          }
+                      }
+                  }
+              }
+          }
+
+          @Composable
+          fun AppNavigation() {
+              val nav = rememberNavController()
+              val context = LocalContext.current
+              val allQuestions = remember { SampleData.loadQuestions(context) }
+              NavHost(navController = nav, startDestination = "splash") {
+                  composable("splash") {
+                      SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
+                  }
+                  composable("home") {
+                      HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
+                  }
+                  composable("quiz/{subjectId}") { entry ->
+                      val id = entry.arguments?.getString("subjectId") ?: ""
+                      val subject = SampleData.subjects.firstOrNull { it.id == id }
+                      val questions = allQuestions[id].orEmpty()
+                      if (subject != null) {
+                          QuizScreen(
+                              subject = subject,
+                              questions = questions,
+                              onBack = { nav.popBackStack() },
+                              onFinish = { score ->
+                                  nav.navigate("result/$id/$score/${questions.size}") {
+                                      popUpTo("quiz/$id") { inclusive = true }
+                                  }
+                              }
+                          )
+                      }
+                  }
+                  composable("result/{subjectId}/{score}/{total}") { entry ->
+                      val id = entry.arguments?.getString("subjectId") ?: ""
+                      val score = entry.arguments?.getString("score")?.toIntOrNull() ?: 0
+                      val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
+                      val subject = SampleData.subjects.firstOrNull { it.id == id }
+                      if (subject != null) {
+                          ResultScreen(
+                              subject = subject,
+                              score = score,
+                              total = total,
+                              onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
+                              onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
+                          )
+                      }
+                  }
+              }
+          }
+          EOF
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
