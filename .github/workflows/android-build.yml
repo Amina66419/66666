@@ -497,119 +497,119 @@ jobs:
           }
           EOF
 
-          cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/MainActivity.kt
-          package com.example.sixthgradequiz
-          import android.os.Bundle
-          import androidx.activity.ComponentActivity
-          import androidx.activity.compose.setContent
-          import androidx.compose.foundation.background
-          import androidx.compose.foundation.layout.*
-          import androidx.compose.foundation.shape.RoundedCornerShape
-          import androidx.compose.material3.*
-          import androidx.compose.runtime.*
-          import androidx.compose.ui.Alignment
-          import androidx.compose.ui.Modifier
-          import androidx.compose.ui.graphics.Color
-          import androidx.compose.ui.platform.LocalContext
-          import androidx.compose.ui.platform.LocalLayoutDirection
-          import androidx.compose.ui.text.font.FontWeight
-          import androidx.compose.ui.unit.LayoutDirection
-          import androidx.compose.ui.unit.dp
-          import androidx.compose.ui.unit.sp
-          import androidx.navigation.compose.NavHost
-          import androidx.navigation.compose.composable
-          import androidx.navigation.compose.rememberNavController
-          import com.example.sixthgradequiz.data.SampleData
-          import com.example.sixthgradequiz.ui.screens.*
-          import com.example.sixthgradequiz.ui.theme.*
+         cat << 'EOF' > app/src/main/java/com/example/sixthgradequiz/MainActivity.kt
+package com.example.sixthgradequiz
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.sixthgradequiz.data.SampleData
+import com.example.sixthgradequiz.ui.screens.*
+import com.example.sixthgradequiz.ui.theme.*
 
-          class MainActivity : ComponentActivity() {
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  setContent {
-                      SixthGradeTheme {
-                          CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                              AppNavigation()
-                          }
-                      }
-                  }
-              }
-          }
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            SixthGradeTheme {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    AppNavigation()
+                }
+            }
+        }
+    }
+}
 
-          @Composable
-          fun AppNavigation() {
-              val nav = rememberNavController()
-              val context = LocalContext.current
-              val allQuestions = remember { SampleData.loadQuestions(context) }
-              Box(Modifier.fillMaxSize()) {
-                  NavHost(navController = nav, startDestination = "splash") {
-                      composable("splash") {
-                          SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
-                      }
-                      composable("home") {
-                          HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
-                      }
-                      composable("quiz/{subjectId}") { entry ->
-                          val id = entry.arguments?.getString("subjectId") ?: ""
-                          val subject = SampleData.subjects.firstOrNull { it.id == id }
-                          val questions = allQuestions[id].orEmpty()
-                          if (subject != null) {
-                              QuizScreen(
-                                  subject = subject,
-                                  questions = questions,
-                                  onBack = { nav.popBackStack() },
-                                  onFinish = { score ->
-                                      nav.navigate("result/$id/$score/${questions.size}") {
-                                          popUpTo("quiz/$id") { inclusive = true }
-                                      }
-                                  }
-                              )
-                          }
-                      }
-                      composable("result/{subjectId}/{score}/{total}") { entry ->
-                          val id = entry.arguments?.getString("subjectId") ?: ""
-                          val score = entry.arguments?.getString("score")?.toIntOrNull() ?: 0
-                          val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
-                          val subject = SampleData.subjects.firstOrNull { it.id == id }
-                          if (subject != null) {
-                              ResultScreen(
-                                  subject = subject,
-                                  score = score,
-                                  total = total,
-                                  onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
-                                  onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
-                              )
-                          }
-                      }
-                  }
-                  // بنر تبلیغاتی پایین
-                  AdBanner(modifier = Modifier.align(Alignment.BottomCenter))
-              }
-          }
+@Composable
+fun AppNavigation() {
+    val nav = rememberNavController()
+    val context = LocalContext.current
+    val allQuestions = remember { SampleData.loadQuestions(context) }
+    NavHost(navController = nav, startDestination = "splash") {
+        composable("splash") {
+            SplashScreen { nav.navigate("home") { popUpTo("splash") { inclusive = true } } }
+        }
+        composable("home") {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f)) {
+                    HomeScreen(SampleData.subjects) { subject -> nav.navigate("quiz/${subject.id}") }
+                }
+                AdBanner()
+            }
+        }
+        composable("quiz/{subjectId}") { entry ->
+            val id = entry.arguments?.getString("subjectId") ?: ""
+            val subject = SampleData.subjects.firstOrNull { it.id == id }
+            val questions = allQuestions[id].orEmpty()
+            if (subject != null) {
+                QuizScreen(
+                    subject = subject,
+                    questions = questions,
+                    onBack = { nav.popBackStack() },
+                    onFinish = { score ->
+                        nav.navigate("result/$id/$score/${questions.size}") {
+                            popUpTo("quiz/$id") { inclusive = true }
+                        }
+                    }
+                )
+            }
+        }
+        composable("result/{subjectId}/{score}/{total}") { entry ->
+            val id = entry.arguments?.getString("subjectId") ?: ""
+            val score = entry.arguments?.getString("score")?.toIntOrNull() ?: 0
+            val total = entry.arguments?.getString("total")?.toIntOrNull() ?: 0
+            val subject = SampleData.subjects.firstOrNull { it.id == id }
+            if (subject != null) {
+                ResultScreen(
+                    subject = subject,
+                    score = score,
+                    total = total,
+                    onRetry = { nav.navigate("quiz/$id") { popUpTo("result/$id/$score/$total") { inclusive = true } } },
+                    onBackHome = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }
+                )
+            }
+        }
+    }
+}
 
-          @Composable
-          fun AdBanner(modifier: Modifier = Modifier) {
-              Card(
-                  modifier = modifier.fillMaxWidth().padding(8.dp),
-                  shape = RoundedCornerShape(16.dp),
-                  colors = CardDefaults.cardColors(containerColor = Color(0xFF312E81)),
-                  elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-              ) {
-                  Row(
-                      modifier = Modifier.fillMaxWidth().padding(14.dp),
-                      verticalAlignment = Alignment.CenterVertically
-                  ) {
-                      Text("🎮", fontSize = 32.sp)
-                      Spacer(Modifier.width(12.dp))
-                      Column(Modifier.weight(1f)) {
-                          Text("به‌زودی: بازی ریاضی اعداد کسری", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                          Text("یادگیری کسرها با بازی و سرگرمی!", color = Color.White.copy(0.8f), fontSize = 12.sp)
-                      }
-                      Text("🔒", fontSize = 18.sp)
-                  }
-              }
-          }
-          EOF
+@Composable
+fun AdBanner() {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(8.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF312E81)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("🎮", fontSize = 32.sp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("به‌زودی: بازی ریاضی اعداد کسری", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("یادگیری کسرها با بازی و سرگرمی!", color = Color.White.copy(0.8f), fontSize = 12.sp)
+            }
+            Text("🔒", fontSize = 18.sp)
+        }
+    }
+}
+EOF 
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
